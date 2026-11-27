@@ -34,7 +34,7 @@ public class SlidingFunctionalContinuityKernel extends SlidingFunctionalKernel {
 				
 				float[] distance = calculateDistance(resistance);
 				
-				generateCoeff(distance);
+				float[] coeffs = generateCoeff(distance);
 				
 				int ic;
 				int v;
@@ -48,7 +48,8 @@ public class SlidingFunctionalContinuityKernel extends SlidingFunctionalKernel {
 						for (int dx = -mid; dx <= mid; dx += 1) {
 							if(((x + dx) >= 0) && ((x + dx) < width())){
 								ic = ((dy+mid) * windowSize()) + (dx+mid);
-								coeff = coeff()[ic];
+								//coeff = coeff()[ic];
+								coeff = coeffs[ic];
 								if(coeff > 0){
 									v = (int) inDatas()[((y + dy) * width()) + (x + dx)];
 									nb_total += coeff;

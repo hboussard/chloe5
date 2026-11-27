@@ -4,7 +4,6 @@ import java.util.Arrays;
 
 import fr.inrae.act.bagap.apiland.analysis.distance.DistanceFunction;
 import fr.inrae.act.bagap.chloe.window.kernel.sliding.SlidingLandscapeMetricKernel;
-import tec.uom.se.AbstractSystemOfUnits;
 import fr.inrae.act.bagap.chloe.distance.analysis.functional.TabRCMDistanceAnalysis;
 
 public abstract class SlidingFunctionalKernel extends SlidingLandscapeMetricKernel {
@@ -20,6 +19,10 @@ public abstract class SlidingFunctionalKernel extends SlidingLandscapeMetricKern
 		this.cellSize = cellSize;
 		this.radius = radius;
 		this.function = function;
+	}
+	
+	protected DistanceFunction function() {
+		return function;
 	}
 	
 	protected double radius(){
@@ -68,28 +71,32 @@ public abstract class SlidingFunctionalKernel extends SlidingLandscapeMetricKern
 		
 		float[] distance = new float[windowSize()*windowSize()];
 		
+		//System.out.println(windowSize()+" "+cellSize+" "+radius);
+		
 		TabRCMDistanceAnalysis rcm = new TabRCMDistanceAnalysis(distance, resistance, windowSize(), windowSize(), (float) cellSize, noDataValue(), radius);
 		rcm.allRun();
 		
 		return distance;
 	}
 
-	protected void generateCoeff(float[] distance) {
+	protected float[] generateCoeff(float[] distance) {
 		float[] coeff = new float[windowSize()*windowSize()];
 		for(int ind=0; ind<distance.length; ind++){
 			float dist = distance[ind];
-			if(dist >= 0 && dist <= radius){
+			if(dist >= 0 && dist < radius){
 				if(function == null){
 					coeff[ind] = 1;
 				}else{
-					coeff[ind] = (float) function.interprete(distance[ind]);
+					//coeff[ind] = (float) function.interprete(distance[ind]);
+					coeff[ind] = (float) Math.exp(-1*Math.pow(dist, 2)/Math.pow(radius/2, 2)); // gaussienne uniquement
 				}
 			}else{
 				coeff[ind] = 0;
 			}
 		}
 		
-		setCoeff(coeff);
+		//setCoeff(coeff);
+		return coeff;
 	}
 	
 	@Override

@@ -64,7 +64,7 @@ public class SlidingFunctionalCountValueAndCoupleKernel extends SlidingFunctiona
 				
 				float[] distance = calculateDistance(resistance);
 				
-				generateCoeff(distance);
+				float[] coeffs = generateCoeff(distance);
 				
 				int ic, ic_V, ic_H;
 				short v, v_H, v_V;
@@ -81,7 +81,8 @@ public class SlidingFunctionalCountValueAndCoupleKernel extends SlidingFunctiona
 						for (int dx = -mid; dx <= mid; dx += 1) {
 							if(((x + dx) >= 0) && ((x + dx) < width())){
 								ic = ((dy+mid) * windowSize()) + (dx+mid);
-								coeff = coeff()[ic];
+								//coeff = coeff()[ic];
+								coeff = coeffs[ic];
 								if(coeff > 0){
 									v = (short) inDatas()[((y + dy) * width()) + (x + dx)];
 									nb += coeff;

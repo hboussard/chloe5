@@ -1,6 +1,9 @@
 package fr.inrae.act.bagap.chloe.window.kernel.sliding.functional;
 
 import fr.inrae.act.bagap.apiland.analysis.distance.DistanceFunction;
+import fr.inrae.act.bagap.apiland.raster.CoverageManager;
+import fr.inrae.act.bagap.apiland.raster.EnteteRaster;
+import fr.inrae.act.bagap.apiland.util.CoordinateManager;
 
 public class SlidingFunctionalCountValueKernel extends SlidingFunctionalKernel {
 
@@ -43,7 +46,9 @@ public class SlidingFunctionalCountValueKernel extends SlidingFunctionalKernel {
 				
 				float[] distance = calculateDistance(resistance);
 				
-				generateCoeff(distance);
+				//exportTab("C:/Data/temp/LMBCF/data/func/test/carte_"+x+"-"+y+".tif", distance, x, y);
+				
+				float[] coeffs = generateCoeff(distance);
 				
 				int ic;
 				int v;
@@ -57,7 +62,8 @@ public class SlidingFunctionalCountValueKernel extends SlidingFunctionalKernel {
 						for (int dx = -mid; dx <= mid; dx += 1) {
 							if(((x + dx) >= 0) && ((x + dx) < width())){
 								ic = ((dy+mid) * windowSize()) + (dx+mid);
-								coeff = coeff()[ic];
+								//coeff = coeff()[ic];
+								coeff = coeffs[ic];
 								if(coeff > 0){
 									v = (int) inDatas()[((y + dy) * width()) + (x + dx)];
 									nb += coeff;
@@ -92,5 +98,5 @@ public class SlidingFunctionalCountValueKernel extends SlidingFunctionalKernel {
 		super.dispose();
 		mapValues = null;
 	}
-
+	
 }

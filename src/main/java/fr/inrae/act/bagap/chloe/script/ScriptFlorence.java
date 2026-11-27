@@ -9,7 +9,24 @@ public class ScriptFlorence {
 
 	public static void main(String[] args) {
 		
-		scriptSliding();
+		//scriptSliding();
+		scriptSliding2();
+	}
+	
+	private static void scriptSliding2(){
+		
+		String path = "C:/Data/temp/matutini/";
+		
+		LandscapeMetricAnalysisBuilder builder = new LandscapeMetricAnalysisBuilder();
+		builder.setWindowShapeType(WindowShapeType.FUNCTIONAL);
+		builder.setWindowDistanceType(WindowDistanceType.WEIGHTED);
+		builder.addRasterFile(path+"data/dalle_lishaie_1_l93.tif");
+		builder.setRasterFile2(path+"data/dalle_res_1_l93.tif");
+		builder.addMetric("NV_1");
+		builder.addWindowSize(21);
+		builder.addGeoTiffOutput("NV_1", path+"test/func_weighted_nv1.tif");
+		LandscapeMetricAnalysis analysis = builder.build();
+		analysis.allRun();
 	}
 
 	private static void scriptSliding(){
